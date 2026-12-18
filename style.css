@@ -232,7 +232,7 @@ header .search-wrap {
 
 /* ================= [13] RESPONSIF (HP) & ANIMASI ================= */
 /* Aturan di bawah ini hanya berlaku di layar kecil (lebar <= 760px) */
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   /* 1. Header: Logo kiri & Search Bar kanan dalam 1 baris, nav hilang */
   header .wrap {
     flex-wrap: nowrap;
