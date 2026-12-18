@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* ======================= [03] LAYOUT UMUM ======================= */
-.wrap{max-width:1080px;margin:0 auto;padding:0 auto}  /* [EDIT] max-width = lebar maksimal isi halaman */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}  /* [EDIT] max-width = lebar maksimal isi halaman */
 section{padding:56px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:2rem;text-align:center;margin-bottom:8px}
 .sub{text-align:center;color:var(--muted);margin-bottom:36px}
@@ -372,17 +372,6 @@ footer{text-align:center;padding:36px 0 90px;color:var(--muted);font-size:.9rem}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:20;background:#25D366;color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 
 
-/* ================= [13] RESPONSIF (HP) & ANIMASI ================= */
-/* Aturan di bawah ini hanya berlaku di layar kecil (lebar <= 760px) */
-@media(max-width:760px){
-  .hero .wrap{grid-template-columns:1fr;text-align:center}
-  .hero p{margin-inline:auto}
-  .kitty{max-width:200px;order:-1}
-  nav{display:none}
-  .btn.ghost{margin:10px 0 0}
-  .product-head{flex-direction:column;text-align:center}
-  .product-head p{margin-inline:auto}
-}
 
 /* Matikan animasi untuk pengguna yang memilih "kurangi gerakan" */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
