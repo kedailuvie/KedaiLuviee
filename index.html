@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kedai Luviee | Aplikasi Premium Murah & Terpercaya test</title>
+    <meta name="description" content="Aplikasi streaming, editing, dan musik premium. Proses cepat, garansi, order lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/KedaiLuviee/style.css">
+</head>
+<body>
+    
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 64 40">
+    <path d="M32 20 L6 4 Q-2 20 6 36 Z" fill="#E8456F"/>
+    <path d="M32 20 L58 4 Q66 20 58 36 Z" fill="#E8456F"/>
+    <circle cx="32" cy="20" r="7" fill="#C2335A"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><svg><use href="#bow"/></svg> Kedai Luviee</a>
+  <div class="search-wrap">
+  <div class="wrap">
+    <form id="formCari" class="search-box">
+      <input type="search" id="cari" placeholder="Cari aplikasi... (mis. Netflix, Canva)" aria-label="Cari aplikasi">
+      <button type="submit" class="btn">Cari</button>
+    </form>
+    <p id="kosong" hidden>Aplikasi tidak ditemukan. Coba kata lain atau tanya admin lewat WhatsApp.</p>
+  </div>
+</div>
+    <nav>
+      <a href="#produk">Produk</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <div class="chips"><div class="wrap" id="chipList"></div></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Aplikasi premium favoritmu, harga yang bikin senyum.</h1>
+        <p>Streaming, editing, dan musik premium dalam satu toko. Proses cepat, bergaransi, dan bisa langsung dipesan lewat WhatsApp.</p>
+        <a class="btn" id="heroWA" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="btn ghost" href="#produk">Lihat produk</a>
+      </div>
+
+      <svg class="kitty" viewBox="0 0 240 200" role="img" aria-label="Maskot kucing dengan pita pink">
+        <path d="M44 70 L38 22 L88 46 Z" fill="#fff" stroke="#6B2142" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M196 70 L202 22 L152 46 Z" fill="#fff" stroke="#6B2142" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="116" rx="96" ry="72" fill="#fff" stroke="#6B2142" stroke-width="4"/>
+        <ellipse cx="82" cy="112" rx="7" ry="9" fill="#6B2142"/>
+        <ellipse cx="158" cy="112" rx="7" ry="9" fill="#6B2142"/>
+        <ellipse cx="120" cy="130" rx="9" ry="6" fill="#FFC94D" stroke="#6B2142" stroke-width="3"/>
+        <g stroke="#6B2142" stroke-width="4" stroke-linecap="round">
+          <path d="M20 112 L58 118"/><path d="M20 134 L58 130"/>
+          <path d="M220 112 L182 118"/><path d="M220 134 L182 130"/>
+        </g>
+        <svg x="132" y="34" width="84" height="52" viewBox="0 0 64 40"><use href="#bow"/></svg>
+      </svg>
+    </div>
+  </section>
+
+
+
+  <div id="produk"></div>
+
+  <section class="perks" id="keunggulan">
+    <div class="wrap">
+      <h2>Kenapa belanja di sini?</h2>
+      <p class="sub">Simpel, aman, dan ramah di kantong.</p>
+      <div class="grid">
+        <div class="perk"><b>Proses cepat</b><span>Akun dikirim setelah pembayaran dikonfirmasi.</span></div>
+        <div class="perk"><b>Bergaransi</b><span>Ada garansi selama masa langganan berjalan.</span></div>
+        <div class="perk"><b>Harga hemat</b><span>Jauh lebih murah dari langganan resmi.</span></div>
+        <div class="perk"><b>Admin ramah</b><span>Tanya apa saja lewat WhatsApp, kami bantu.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Pertanyaan umum</h2>
+      <p class="sub">Belum menemukan jawabannya? Tanyakan langsung ke admin.</p>
+      <div class="faq">
+        <details><summary>Bagaimana cara order?</summary><p>Klik tombol Pesan pada varian yang kamu mau, kamu akan diarahkan ke WhatsApp dengan pesan yang sudah terisi. Lanjutkan chat dengan admin.</p></details>
+        <details><summary>Pembayaran lewat apa?</summary><p>Transfer bank, e-wallet, dan QRIS. Detailnya dikirim admin saat order.</p></details>
+        <details><summary>Bagaimana jika akun bermasalah?</summary><p>Hubungi admin dengan bukti order, kami ganti atau perbaiki selama garansi masih berlaku.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg width="40" height="25" style="display:block;margin:0 auto 8px"><use href="#bow"/></svg>
+  © <span id="year"></span> Kedai Luviee. Semua merek dagang milik pemiliknya masing-masing.
+</footer>
+
+<a class="wa-float" id="floatWA" href="#" target="_blank" rel="noopener">Chat Admin Imup</a>
+
+<script src="KedaiLuviee/apss.js"></script>
+</body>
+</html>
