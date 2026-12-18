@@ -33,6 +33,10 @@
 
 /* ========================== [02] DASAR ========================== */
 *{box-sizing:border-box;margin:0}
+html,body{
+  max-width: 100%;
+  overflow-x: hidden;
+}
 html{scroll-behavior:smooth;scroll-padding-top:130px}  /* [EDIT] jarak berhenti saat klik chip, supaya tidak tertutup header */
 body{font-family:var(--sans);background:var(--blush);color:var(--berry);line-height:1.6}
 a{color:inherit;text-decoration:none}
@@ -233,16 +237,18 @@ header .search-wrap {
 /* ================= [13] RESPONSIF (HP) & ANIMASI ================= */
 /* Aturan di bawah ini hanya berlaku di layar kecil (lebar <= 760px) */
 @media (max-width: 768px) {
-  /* 1. Header: Logo kiri & Search Bar kanan dalam 1 baris, nav hilang */
-  header .wrap {
-    flex-wrap: nowrap;
-    height: 60px;
+  /* Pastikan seluruh pembungkus pas dengan lebar layar HP */
+  .wrap {
+    width: 100%;
     padding: 0 16px;
-    gap: 10px;
   }
 
-  nav {
-    display: none;
+  /* 1. Header: Dibuat wrap agar tidak memaksa layar melebar ke kanan */
+  header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 16px;
+    gap: 10px;
   }
 
   .brand {
@@ -258,33 +264,52 @@ header .search-wrap {
 
   .search-wrap {
     flex: 1;
+    min-width: 0; /* Wajib: agar kotak pencarian bisa menyusut & tidak mendorong layar melebar */
     max-width: none;
   }
 
   #cari {
-    padding: 8px 14px;
-    font-size: 0.9rem;
+    padding: 8px 12px;
+    font-size: 0.85rem;
   }
 
   .search-box .btn {
-    padding: 8px 16px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* Tampilkan menu nav rata tengah di baris kedua */
+  nav {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 8px;
+    border-top: 1px solid var(--petal);
+  }
+
+  nav a {
+    margin-left: 0;
     font-size: 0.9rem;
   }
 
-  /* 2. Chip Kategori: Mulai rata kiri & ukuran sedikit dirapatkan agar muat 1 baris */
+  /* 2. Chip Kategori: Pakai flex-start agar aman di-scroll & tidak melebar keluar layar */
   .chips .wrap {
-    justify-content: center;
-    padding-left: 12px;
-    padding-right: 12px;
-    gap: 6px;
+    justify-content: flex-start;
+    padding: 8px 16px;
+    gap: 8px;
   }
 
   .chip {
-    padding: 5px 9px;
+    padding: 5px 10px;
     font-size: 0.8rem;
   }
 
-  /* 3. Hero & Konten Produk */
+  /* 3. Hero & Konten Produk: Kartu produk penuh 1 kolom rata tengah */
+  .hero {
+    padding: 36px 0;
+  }
+
   .hero .wrap {
     grid-template-columns: 1fr;
     text-align: center;
@@ -311,13 +336,10 @@ header .search-wrap {
   .product-head p {
     margin-inline: auto;
   }
-}
 
-/* Matikan animasi untuk pengguna yang memilih "kurangi gerakan" */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  /* Paksa kartu produk memenuhi lebar layar HP */
+  .variants {
+    grid-template-columns: 1fr;
   }
 }
 
