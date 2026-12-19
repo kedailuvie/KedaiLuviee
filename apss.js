@@ -1,6 +1,9 @@
 /* ============ EDIT DI SINI ============ */
 const NOMOR_WA = "6287823871405";   // format 62, tanpa 0 / + / spasi
 const NAMA_TOKO = "Kedai Luviee";
+const TIDAK_TERSEDIA = [
+  "Netflix | Private 7 day"
+];
 
 /*
   Cara menambah / mengubah:
@@ -25,7 +28,7 @@ const KATEGORI = [
         v("Netflix | 1 user 1 month","Rp 29.000"),
         v("Netflix | 1 user 2 month","Rp 20.000"),
         v("Netflix | Private 7 day","Not Available"),
-        v("Netflix | Private 1 month","PO.only") ],"Terlaris"),
+        v("Netflix | Private 1 month","","PO.Only") ],"Terlaris"),
       app("disney","Disney+","✨","Film, serial, dan tayangan keluarga pilihan.",[ 
         v("Disney+ Premium | 6 user 7 day","Rp 15.000"),
         v("Disney+ Premium | 6 user 1 month","Rp 15.000") ]),
@@ -167,17 +170,24 @@ document.getElementById("produk").innerHTML = KATEGORI.map(k => `
         </div>
       </div>
       <div class="variants">
-        ${p.varian.map(x => {
+         ${p.varian.map(x => {
           const ada = !!x.harga;
+          const nonaktif = TIDAK_TERSEDIA.includes(x.nama);
           const pesan = ada
             ? `Halo ${NAMA_TOKO}, saya mau pesan ${p.nama} – ${x.nama} (${x.harga}). Apakah masih tersedia?`
             : `Halo ${NAMA_TOKO}, saya mau tanya harga ${p.nama} – ${x.nama}. Apakah masih tersedia?`;
+
+          const labelTombol = ada ? "Pesan via WhatsApp" : "Tanya Admin";
+          const tombol = nonaktif
+            ? `<span class="btn nonaktif">${labelTombol}</span>`
+            : `<a class="btn" target="_blank" rel="noopener" href="${wa(pesan)}">${labelTombol}</a>`;
+
           return `
           <article class="variant">
             <h4>${esc(x.nama)}</h4>
             <p class="note">${esc(x.catatan || "")}</p>
-            <div class="price${ada ? "" : " ask"}">${ada ? esc(x.harga) : "Tanya admin"}</div>
-            <a class="btn" target="_blank" rel="noopener" href="${wa(pesan)}">${ada ? "Pesan via WhatsApp" : "Tanya harga"}</a>
+            <div class="price${ada ? "" : " ask"}">${ada ? esc(x.harga) : ""}</div>
+            ${tombol}
           </article>`;
         }).join("")}
       </div>
@@ -188,7 +198,6 @@ document.getElementById("produk").innerHTML = KATEGORI.map(k => `
 `).join("");
 
 const umum = wa(`Halo ${NAMA_TOKO}, saya mau tanya soal aplikasi premium.`);
-document.getElementById("heroWA").href = umum;
 document.getElementById("floatWA").href = umum;
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -240,4 +249,13 @@ if (formCari && cari && kosong) {
   });
 } else {
   console.error("Form pencarian tidak ditemukan: cek id='formCari', 'cari', dan 'kosong' di HTML.");
+}
+
+/* Efek per huruf pada judul Hero */
+const heroJudul = document.querySelector(".hero h1");
+if (heroJudul) {
+  heroJudul.innerHTML = heroJudul.textContent
+    .split("")
+    .map(huruf => huruf === " " ? " " : `<span class="huruf">${huruf}</span>`)
+    .join("");
 }

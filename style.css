@@ -35,7 +35,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 html{scroll-behavior:smooth;scroll-padding-top:130px}  /* [EDIT] jarak berhenti saat klik chip, supaya tidak tertutup header */
 body{font-family:var(--sans);background:var(--blush);color:var(--berry);line-height:1.6}
@@ -55,6 +55,14 @@ h2{font-family:var(--serif);font-weight:400;font-size:2rem;text-align:center;mar
 .btn:hover{background:#d33861;transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--berry);border:2px solid var(--rose);margin-left:10px}
 .btn.ghost:hover{background:var(--petal)}
+.btn.nonaktif {
+  background: #cccccc;
+  color: #666666;
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
 
 
 /* ===================== [05] HEADER / NAVBAR ===================== */
@@ -156,14 +164,38 @@ header .search-wrap {
 }
 
 
-
 /* ========================== [07] HERO ========================== */
 .hero{padding:72px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin-bottom:16px}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(2.2rem,5vw,3.6rem);
+  line-height:1.1;
+  margin-bottom:16px;
+  animation: float 5s ease-in-out infinite,
+}
 .hero p{color:var(--muted);font-size:1.1rem;max-width:46ch;margin-bottom:28px}
 .kitty{width:100%;max-width:320px;margin:0 auto;display:block;filter:drop-shadow(0 18px 30px rgba(232,69,111,.18));animation:float 5s ease-in-out infinite}
+
 @keyframes float{50%{transform:translateY(-10px)}}
+
+
+.hero h1 .huruf {
+  display: inline-block;
+  transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.hero h1 .huruf:hover {
+  transform: translateY(-8px);
+  color: var(--bow);
+  text-shadow: 0 0 14px rgba(232, 69, 111, 0.7);
+}
+
+
+
+
+
 
 
 /* ==================== [08] JUDUL KATEGORI ==================== */
@@ -393,7 +425,6 @@ details p{color:var(--muted);margin-top:8px}
 /* =============== [12] FOOTER & TOMBOL WA MENGAMBANG =============== */
 footer{text-align:center;padding:36px 0 90px;color:var(--muted);font-size:.9rem}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:20;background:#25D366;color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-
 
 
 /* Matikan animasi untuk pengguna yang memilih "kurangi gerakan" */
